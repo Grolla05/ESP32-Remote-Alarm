@@ -1,0 +1,33 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular.
+
+* ESP32 DevKit do alarme: regulador interno (VIN -> 3V3), LDR em alta impedancia
+* (entrada ADC1), botoes com pull-up interno (~45k) e as saidas BUZ/LED em nivel
+* alto (situacao "alarme disparado") com ~30 ohm de impedancia de saida.
+.subckt ESP32_ALARM LDR ARM D1 D2 D3 SDA SCL BUZ LED VIN V33 GNDP
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_LDR LDR GNDP 100Meg
+R_ARM V33 ARM 45k
+R_D1 V33 D1 45k
+R_D2 V33 D2 45k
+R_D3 V33 D3 45k
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+V_BUZ BUZI GNDP 3.3
+R_BUZ BUZI BUZ 30
+V_LED LEDI GNDP 3.3
+R_LED LEDI LED 30
+.ends ESP32_ALARM
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C
+
+* Botao normalmente aberto
+.subckt BTN P1 P2
+R1 P1 P2 1G
+.ends BTN

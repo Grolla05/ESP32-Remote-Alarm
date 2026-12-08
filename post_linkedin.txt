@@ -1,0 +1,21 @@
+Peguei o alarme com LDR que todo mundo monta no começo do Arduino e levei para o ESP32. 🚨
+
+A ideia: um laser aponta para um LDR. Quando alguém corta o feixe, toca a sirene e chega um alerta no Telegram.
+
+O que tem no projeto:
+• Máquina de estados formal (Desarmado → Armado com 10 s de saída → Disparado → Silenciado), descrita numa tabela de transições
+• Sensor com linha de base calibrada ao armar, limiar relativo e confirmação por várias amostras seguidas, para não disparar quando a luz do ambiente muda
+• Senha simples nos botões para desarmar, com bloqueio após 3 erros
+• Alerta no Telegram por HTTPS, com o certificado validado, enviado por uma task do FreeRTOS para a sirene nunca travar esperando a rede
+• Buzzer acionado por transistor, LED de estado e OLED com a leitura do sensor
+• Lógica separada do hardware, com 54 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice, com simulação do feixe presente e cortado
+
+O que mais me ensinou: o limiar fixo do alarme antigo disparava sozinho no fim da tarde. Medir a linha de base ao armar e deixar ela acompanhar devagar a luz ambiente resolveu.
+
+Código, esquemático e diagrama de estados no GitHub: https://github.com/Grolla05/ESP32-Remote-Alarm
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Embedded #FreeRTOS #Telegram #MáquinaDeEstados #EngenhariaDeControleEAutomação #Maker #Portfólio
